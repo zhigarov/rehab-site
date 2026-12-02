@@ -1,0 +1,16 @@
+/* Страницы документов: политика и согласие */
+.legal { width: min(820px, 100% - 40px); margin-inline: auto; padding: 34px 0 80px; }
+.legal__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.legal__logo { font-family: var(--script); font-size: 30px; line-height: 1.2; color: var(--ink); }
+.legal__back { font-size: 14px; font-weight: 600; color: var(--olive); text-decoration: underline; text-underline-offset: 4px; }
+.legal h1 { margin: 40px 0 10px; font-size: clamp(26px, 4.4vw, 38px); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.legal h2 { margin: 36px 0 10px; font-size: 19px; font-weight: 700; line-height: 1.35; }
+.legal p, .legal li { overflow-wrap: break-word; }
+.legal ul { margin: 0 0 1em; padding-left: 22px; list-style: disc; }
+.legal li + li { margin-top: 6px; }
+.legal main a { color: var(--olive); text-decoration: underline; text-underline-offset: 3px; }
+.legal__date { font-size: 14px; }
+/* пропуск, который нужно заполнить перед публикацией */
+.legal mark { padding: 1px 6px; border-radius: 6px; background: #FFE3A3; color: var(--ink); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.legal__draft { margin: 24px 0 0; padding: 14px 18px; border-radius: 14px; background: #FFF1CF; color: var(--ink); font-size: 14px; }
+.legal__links { display: flex; align-items: center; gap: 22px; }

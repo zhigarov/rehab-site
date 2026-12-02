@@ -11,9 +11,7 @@
   <meta name="theme-color" content="#FBF2EA">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23336872'/%3E%3Ctext x='32' y='43' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='26' text-anchor='middle' fill='%23FBF2EA'%3EНК%3C/text%3E%3C/svg%3E">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/fonts.css">
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/blocks.css">
@@ -43,6 +41,8 @@
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-vk" viewBox="1.6 1.6 20.8 20.8"><path fill="currentColor" stroke="none" d="M19.376 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
     <symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 20c-4 0-8-2.5-9-6 3-.5 6 .5 9 3 3-2.5 6-3.5 9-3-1 3.5-5 6-9 6z"/><path d="M12 17c-2-2-2.5-6 0-10 2.5 4 2 8 0 10z"/></symbol>
   </defs>
 </svg>
@@ -63,6 +63,11 @@
       <a class="btn btn--small nav__ask" href="#contact" data-wa>Задать вопрос</a>
       <a class="btn btn--olive btn--small nav__cta" href="#contact">Записаться</a>
     </nav>
+
+    <div class="lang" role="group" aria-label="Язык сайта">
+      <span class="lang__cur" aria-current="true">RU</span>
+      <a class="lang__link" href="en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+    </div>
 
     <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
       <span></span><span></span>
@@ -89,7 +94,11 @@
       </p>
 
       <div class="hero__actions">
-        <a class="btn btn--hero btn--glow" href="#contact" data-wa>Записаться</a>
+        <p class="hero__cta" id="heroCta">Записаться</p>
+        <div class="btn btn--hero btn--glow duo" role="group" aria-labelledby="heroCta">
+          <a class="duo__half" href="https://vk.ru/id30440233" target="_blank" rel="noopener" aria-label="Записаться ВКонтакте" title="ВКонтакте"><svg class="icon"><use href="#i-vk"/></svg></a>
+          <a class="duo__half" href="#contact" data-wa aria-label="Записаться в WhatsApp" title="WhatsApp"><svg class="icon"><use href="#i-wa"/></svg></a>
+        </div>
       </div>
     </div>
 
@@ -126,7 +135,7 @@
             <li>развитие силы и&nbsp;выносливости</li>
             <li>постепенное возвращение к&nbsp;повседневной активности и&nbsp;спорту</li>
           </ul>
-          <a class="btn btn--glass" href="#contact" data-topic="Реабилитация после травм и операций">Узнать подробнее <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--glass" href="#contact">Узнать подробнее <svg class="icon"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
 
@@ -143,7 +152,7 @@
             <li>шея, грудной отдел и&nbsp;поясница</li>
             <li>плечевые, коленные и&nbsp;тазобедренные суставы</li>
           </ul>
-          <a class="btn btn--glass" href="#contact" data-topic="Боли в спине и суставах">Узнать подробнее <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--glass" href="#contact">Узнать подробнее <svg class="icon"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
 
@@ -160,7 +169,7 @@
             <li>когда беспокоит боль в&nbsp;спине</li>
             <li>когда важна эстетика осанки</li>
           </ul>
-          <a class="btn btn--glass" href="#contact" data-topic="Реабилитация при сколиозе">Узнать подробнее <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--glass" href="#contact">Узнать подробнее <svg class="icon"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
 
@@ -178,7 +187,7 @@
             <li>бережное восстановление после родов</li>
             <li>тренировки для поддержания здоровья и&nbsp;активности в&nbsp;период менопаузы</li>
           </ul>
-          <a class="btn btn--glass" href="#contact" data-topic="Женское здоровье: беременность, роды, менопауза">Узнать подробнее <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--glass" href="#contact">Узнать подробнее <svg class="icon"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
     </div>
@@ -310,7 +319,7 @@
     <div class="steps__wrap reveal">
       <span class="steps__line" aria-hidden="true"></span>
       <ol class="steps__grid">
-        <li class="step"><span class="step__num">01</span><span class="step__dot"></span><h3>Заявка</h3><p>Оставляете заявку на&nbsp;сайте или пишете мне в&nbsp;WhatsApp.</p></li>
+        <li class="step"><span class="step__num">01</span><span class="step__dot"></span><h3>Заявка</h3><p>Оставляете заявку на&nbsp;сайте или пишете мне в&nbsp;WhatsApp либо ВКонтакте.</p></li>
         <li class="step"><span class="step__num">02</span><span class="step__dot"></span><h3>Консультация</h3><p>Знакомимся, обсуждаем жалобы, диагноз и&nbsp;цель. При наличии медицинских заключений и&nbsp;результатов обследований я&nbsp;предварительно с&nbsp;ними знакомлюсь.</p></li>
         <li class="step"><span class="step__num">03</span><span class="step__dot"></span><h3>Программа</h3><p>Составляю индивидуальный план занятий с&nbsp;учётом вашего состояния и&nbsp;графика.</p></li>
         <li class="step"><span class="step__num">04</span><span class="step__dot"></span><h3>Занятия онлайн</h3><p>Занимаемся по&nbsp;видеосвязи. Я&nbsp;контролирую технику выполнения упражнений, корректирую нагрузку и&nbsp;адаптирую программу по&nbsp;мере вашего прогресса.</p></li>
@@ -448,6 +457,7 @@
       <p class="contact__lead reveal">Оставьте заявку — я свяжусь с&nbsp;вами, отвечу на&nbsp;вопросы и&nbsp;подберём удобное время для первой встречи.</p>
       <ul class="contact__list reveal">
         <li><span class="frost__bubble frost__bubble--sm"><svg class="icon"><use href="#i-chat"/></svg></span><span><a href="#contact" data-wa>Написать в&nbsp;WhatsApp</a><small>самый быстрый способ связи</small></span></li>
+        <li><span class="frost__bubble frost__bubble--sm"><svg class="icon"><use href="#i-vk"/></svg></span><span><a href="https://vk.ru/id30440233" target="_blank" rel="noopener">Написать ВКонтакте</a></span></li>
         <li><span class="frost__bubble frost__bubble--sm"><svg class="icon"><use href="#i-screen"/></svg></span><span>Работаю онлайн<small>из любого города и&nbsp;страны</small></span></li>
       </ul>
     </div>
@@ -462,29 +472,12 @@
           <span class="frost__label">Телефон или WhatsApp</span>
           <input class="frost__input" type="tel" name="phone" autocomplete="tel" placeholder="+ код страны и номер" required>
         </label>
-        <label class="field">
-          <span class="frost__label">Что вас беспокоит</span>
-          <span class="select-wrap">
-            <select class="frost__input" name="topic" id="topic">
-              <option value="">Выберите направление</option>
-              <option>Реабилитация после травм и операций</option>
-              <option>Боли в спине и суставах</option>
-              <option>Реабилитация при сколиозе</option>
-              <option>Женское здоровье: беременность, роды, менопауза</option>
-              <option>Другое — расскажу в сообщении</option>
-            </select>
-            <svg class="icon"><use href="#i-down"/></svg>
-          </span>
-        </label>
-        <label class="field">
-          <span class="frost__label">Комментарий <i>(по желанию)</i></span>
-          <textarea class="frost__input" name="message" rows="3" placeholder="Коротко опишите ситуацию"></textarea>
-        </label>
         <label class="switch">
           <input type="checkbox" name="consent" required>
           <span class="switch__track"><i></i></span>
-          <span class="switch__text">Согласен(на) на обработку персональных данных</span>
+          <span class="switch__text">Даю <a href="soglasie.html" target="_blank" rel="noopener">согласие на&nbsp;обработку персональных данных</a></span>
         </label>
+        <p class="form__note">Как я&nbsp;обращаюсь с&nbsp;данными&nbsp;— в&nbsp;<a href="politika.html" target="_blank" rel="noopener">политике конфиденциальности</a>. Пожалуйста, не&nbsp;указывайте в&nbsp;заявке сведения о&nbsp;здоровье&nbsp;— обсудим их&nbsp;лично.</p>
         <p class="form__error" id="formError" role="alert" hidden></p>
         <button class="form__submit" type="submit">Отправить заявку <svg class="icon"><use href="#i-arrow"/></svg></button>
       </div>
@@ -504,7 +497,10 @@
   <div class="container footer__grid">
     <div class="footer__col">
       <p class="footer__title">Давайте на связи</p>
-      <a class="footer__wa" href="#contact" data-wa><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>
+      <div class="footer__links">
+        <a class="footer__wa" href="#contact" data-wa><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>
+        <a class="footer__wa" href="https://vk.ru/id30440233" target="_blank" rel="noopener"><svg class="icon"><use href="#i-vk"/></svg>ВКонтакте</a>
+      </div>
     </div>
     <p class="footer__quote">«Двигайтесь легко —<br>в&nbsp;любом <span>возрасте</span>»</p>
     <nav class="footer__nav" aria-label="Меню в подвале">
@@ -518,6 +514,7 @@
   </div>
   <div class="container footer__bottom">
     <p><span class="footer__logo">Наталья Ковалева</span> · © <span id="year">2026</span></p>
+    <p class="footer__legal"><a href="politika.html">Политика конфиденциальности</a><a href="soglasie.html">Согласие на&nbsp;обработку данных</a></p>
     <p>Имеются противопоказания. Необходима консультация специалиста.</p>
   </div>
 </footer>

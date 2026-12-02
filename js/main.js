@@ -10,6 +10,34 @@ const WHATSAPP_NUMBER = '60102698156';
   'use strict';
 
   const doc = document.documentElement;
+
+  /* ---------- Тексты, которые подставляет скрипт: русская и английская версии ---------- */
+  const T = doc.lang === 'en' ? {
+    menuOpen: 'Open menu', menuClose: 'Close menu',
+    noName: 'Please tell me what to call you.',
+    badPhone: 'Please check your phone number: some digits seem to be missing.',
+    noConsent: 'Please switch on your consent to the processing of personal data.',
+    hello: 'Hello Natalia! I would like to book a consultation.', name: 'Name: ', phone: 'Phone: ',
+    consent: 'Consent to the processing of personal data was given on the website.',
+    thanks: 'Thank you, ',
+    sent: 'WhatsApp has opened with a ready message: just press Send. I will reply as soon as I can.',
+    demo: 'Demo mode', demoText: 'The form works, but nothing was sent: the WhatsApp number is not set in js/main.js.'
+  } : {
+    menuOpen: 'Открыть меню', menuClose: 'Закрыть меню',
+    noName: 'Напишите, пожалуйста, как к вам обращаться.',
+    badPhone: 'Проверьте номер телефона — кажется, в нём не хватает цифр.',
+    noConsent: 'Включите согласие на обработку персональных данных.',
+    hello: 'Здравствуйте, Наталья! Хочу записаться на консультацию.', name: 'Имя: ', phone: 'Телефон: ',
+    consent: 'Согласие на обработку персональных данных дано на сайте.',
+    thanks: 'Спасибо, ',
+    sent: 'Открылся WhatsApp с готовым сообщением — осталось нажать «Отправить». Я отвечу вам в ближайшее время.',
+    demo: 'Демо-режим', demoText: 'Форма работает, но заявка никуда не отправлена: номер WhatsApp ещё не указан в файле js/main.js.'
+  };
+
+  /* переключатель языка открывает тот же раздел страницы */
+  document.querySelectorAll('.lang__link').forEach(function (a) {
+    a.addEventListener('click', function () { a.hash = location.hash; });
+  });
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const header = document.getElementById('header');
@@ -38,7 +66,7 @@ const WHATSAPP_NUMBER = '60102698156';
     nav.classList.toggle('is-open', open);
     header.classList.toggle('is-menu', open);
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    burger.setAttribute('aria-label', open ? T.menuClose : T.menuOpen);
   }
   burger.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
@@ -72,15 +100,6 @@ const WHATSAPP_NUMBER = '60102698156';
   } else {
     items.forEach(function (el) { el.classList.add('is-in'); });
   }
-
-  /* ---------- «Записаться» в направлении подставляет его в форму ---------- */
-  const topic = document.getElementById('topic');
-  document.querySelectorAll('[data-topic]').forEach(function (link) {
-    link.addEventListener('click', function () {
-      const value = link.getAttribute('data-topic');
-      Array.prototype.forEach.call(topic.options, function (o) { if (o.text === value) topic.value = o.value || o.text; });
-    });
-  });
 
   /* ---------- Направления: плашка раскрывается при наведении (на телефоне — по нажатию) ---------- */
   const panels = Array.prototype.slice.call(document.querySelectorAll('#dirs .dir'));
@@ -203,21 +222,19 @@ const WHATSAPP_NUMBER = '60102698156';
     const f = form.elements;
     const name = f.name.value.trim();
     const phone = f.phone.value.trim();
-    if (!name) return showError('Напишите, пожалуйста, как к вам обращаться.', f.name);
-    if (phone.replace(/\D/g, '').length < 10) return showError('Проверьте номер телефона — кажется, в нём не хватает цифр.', f.phone);
-    if (!f.consent.checked) return showError('Включите согласие на обработку персональных данных.');
+    if (!name) return showError(T.noName, f.name);
+    if (phone.replace(/\D/g, '').length < 10) return showError(T.badPhone, f.phone);
+    if (!f.consent.checked) return showError(T.noConsent);
 
-    const lines = ['Здравствуйте, Наталья! Хочу записаться на консультацию.', 'Имя: ' + name, 'Телефон: ' + phone];
-    if (f.topic.value) lines.push('Направление: ' + f.topic.value);
-    if (f.message.value.trim()) lines.push('Комментарий: ' + f.message.value.trim());
+    const lines = [T.hello, T.name + name, T.phone + phone, T.consent];
 
     if (WHATSAPP_NUMBER) {
       window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-      doneTitle.textContent = 'Спасибо, ' + name + '!';
-      doneText.textContent = 'Открылся WhatsApp с готовым сообщением — осталось нажать «Отправить». Я отвечу вам в ближайшее время.';
+      doneTitle.textContent = T.thanks + name + '!';
+      doneText.textContent = T.sent;
     } else {
-      doneTitle.textContent = 'Демо-режим';
-      doneText.textContent = 'Форма работает, но заявка никуда не отправлена: номер WhatsApp ещё не указан в файле js/main.js.';
+      doneTitle.textContent = T.demo;
+      doneText.textContent = T.demoText;
     }
     formBody.hidden = true;
     formDone.hidden = false;
